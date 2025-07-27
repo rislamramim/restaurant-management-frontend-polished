@@ -1,6 +1,6 @@
 import React from 'react';
 
-const ExtraSection1 = () => {
+const FoodDetails = () => {
     return (
         <div>
             
@@ -8,4 +8,4 @@ const ExtraSection1 = () => {
     );
 };
 
-export default ExtraSection1;
+export default FoodDetails;
