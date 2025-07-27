@@ -1,7 +1,7 @@
 import React from 'react';
 import { createContext, useContext, useEffect, useState } from 'react';
-import { 
-  createUserWithEmailAndPassword, 
+import {
+  createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signInWithPopup,
   GoogleAuthProvider,
@@ -29,7 +29,7 @@ export const AuthProvider = ({ children }) => {
 
   // Google Provider
   const googleProvider = new GoogleAuthProvider();
-  
+
   // GitHub Provider  
   const githubProvider = new GithubAuthProvider();
 
@@ -38,17 +38,21 @@ export const AuthProvider = ({ children }) => {
     setLoading(true);
     try {
       const result = await createUserWithEmailAndPassword(auth, email, password);
-      
+
       // Update profile
       await updateProfile(result.user, {
         displayName: name,
         photoURL: photoURL
       });
-      
+      // Generate JWT token (we'll implement this later with server)
+      const token = await result.user.getIdToken();
+      localStorage.setItem('token', token);
+
       toast.success('Registration successful!');
       return result;
     } catch (error) {
-      toast.error(error.message);
+      console.error('Registration error:', error);
+      toast.error('Registration failed');
       throw error;
     } finally {
       setLoading(false);
@@ -60,10 +64,15 @@ export const AuthProvider = ({ children }) => {
     setLoading(true);
     try {
       const result = await signInWithEmailAndPassword(auth, email, password);
+      // Generate JWT token
+      const token = await result.user.getIdToken();
+      localStorage.setItem('token', token);
+
       toast.success('Login successful!');
       return result;
     } catch (error) {
-      toast.error(error.message);
+      console.error('Login error:', error);
+      toast.error('Invalid email or password');
       throw error;
     } finally {
       setLoading(false);
@@ -75,10 +84,16 @@ export const AuthProvider = ({ children }) => {
     setLoading(true);
     try {
       const result = await signInWithPopup(auth, googleProvider);
+
+      // Generate JWT token
+      const token = await result.user.getIdToken();
+      localStorage.setItem('token', token);
+
       toast.success('Google login successful!');
       return result;
     } catch (error) {
-      toast.error(error.message);
+      console.error('Google login error:', error);
+      toast.error('Google login failed');
       throw error;
     } finally {
       setLoading(false);
@@ -90,10 +105,16 @@ export const AuthProvider = ({ children }) => {
     setLoading(true);
     try {
       const result = await signInWithPopup(auth, githubProvider);
+
+      // Generate JWT token
+      const token = await result.user.getIdToken();
+      localStorage.setItem('token', token);
+
       toast.success('GitHub login successful!');
       return result;
     } catch (error) {
-      toast.error(error.message);
+      console.error('GitHub login error:', error);
+      toast.error('GitHub login failed');
       throw error;
     } finally {
       setLoading(false);
@@ -105,9 +126,11 @@ export const AuthProvider = ({ children }) => {
     setLoading(true);
     try {
       await signOut(auth);
+      localStorage.removeItem('token');
       toast.success('Logout successful!');
     } catch (error) {
-      toast.error(error.message);
+      console.error('Logout error:', error);
+      toast.error('Logout failed');
       throw error;
     } finally {
       setLoading(false);
@@ -116,8 +139,16 @@ export const AuthProvider = ({ children }) => {
 
   // Monitor auth state
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
+
+      if (currentUser) {
+        // Get fresh token
+        const token = await currentUser.getIdToken();
+        localStorage.setItem('token', token);
+      } else {
+        localStorage.removeItem('token');
+      }
       setLoading(false);
     });
 
