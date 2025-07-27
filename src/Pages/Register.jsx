@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import toast from 'react-hot-toast';
-// import { useAuth } from '../context/AuthContext'; // Will uncomment later
+import { useAuth } from '../context/AuthContext'; // Will uncomment later
 
 const Register = () => {
     const [showPassword, setShowPassword] = useState(false);
@@ -15,7 +15,7 @@ const Register = () => {
     const [loading, setLoading] = useState(false);
     const [passwordErrors, setPasswordErrors] = useState([]);
 
-    // const { register, googleLogin } = useAuth(); // Will uncomment later
+    const { register, googleLogin } = useAuth(); // Will uncomment later
     const navigate = useNavigate();
 
     const validatePassword = (password) => {
@@ -63,7 +63,7 @@ const Register = () => {
         setLoading(true);
 
         try {
-            // await register(formData.email, formData.password, formData.name, formData.photoURL); // Will uncomment later
+            await register(formData.email, formData.password, formData.name, formData.photoURL); // Will uncomment later
             toast.success('Registration successful!'); // Temporary
             navigate('/');
         } catch (error) {
@@ -74,8 +74,9 @@ const Register = () => {
     };
 
     const handleGoogleLogin = async () => {
+         setLoading(true);
         try {
-            // await googleLogin(); // Will uncomment later
+            await googleLogin(); // Will uncomment later
             toast.success('Google registration successful!'); // Temporary
             navigate('/');
         } catch (error) {

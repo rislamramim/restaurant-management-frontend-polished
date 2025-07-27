@@ -4,7 +4,7 @@ import { FaUser, FaPlus, FaList, FaShoppingCart, FaSignOutAlt } from 'react-icon
 import { useAuth } from '../context/AuthContext';
 
 const Navbar = () => {
-  const { user, logout } = useAuth();
+  const { user, logout, loading } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -15,6 +15,21 @@ const Navbar = () => {
       console.error('Logout error:', error);
     }
   };
+
+  if (loading) {
+    return (
+      <div className="navbar bg-base-100 shadow-lg px-4">
+        <div className="navbar-start">
+          <Link to="/" className="btn btn-ghost text-xl font-bold text-primary">
+            🍽️ TastyBites
+          </Link>
+        </div>
+        <div className="navbar-end">
+          <span className="loading loading-spinner loading-md"></span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="navbar bg-base-100 shadow-lg px-4">
@@ -32,13 +47,13 @@ const Navbar = () => {
             <li><Link to="/gallery">Gallery</Link></li>
           </ul>
         </div>
-        
+
         {/* Logo */}
         <Link to="/" className="btn btn-ghost text-xl font-bold text-primary">
           🍽️ TastyBites
         </Link>
       </div>
-      
+
       {/* Desktop Menu */}
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">
@@ -47,7 +62,7 @@ const Navbar = () => {
           <li><Link to="/gallery" className="btn btn-ghost">Gallery</Link></li>
         </ul>
       </div>
-      
+
       {/* Auth Section */}
       <div className="navbar-end">
         {user ? (
@@ -55,9 +70,9 @@ const Navbar = () => {
           <div className="dropdown dropdown-end">
             <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
               <div className="w-10 rounded-full">
-                <img 
-                  alt="Profile" 
-                  src={user.photoURL || "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"} 
+                <img
+                  alt="Profile"
+                  src={user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || 'User')}&background=FF6B35&color=fff`}
                 />
               </div>
             </div>
@@ -84,7 +99,7 @@ const Navbar = () => {
                 </Link>
               </li>
               <li>
-                <button 
+                <button
                   onClick={handleLogout}
                   className="flex items-center gap-2 text-red-500 hover:text-red-700"
                 >
