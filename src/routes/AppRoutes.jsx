@@ -3,13 +3,43 @@ import { Routes, Route } from 'react-router-dom';
 import Home from '../pages/Home';
 import Login from '../Pages/Login';
 import Register from '../Pages/Register';
+import MyFoods from '../Pages/MyFoods';
+import AddFood from '../Pages/AddFood';
+import MyOrders from '../Pages/MyOrders';
 
 const AppRoutes = () => {
   return (
     <Routes>
+      {/* Public Routes */}
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+
+      {/* Private Routes */}
+      <Route
+        path="/my-foods"
+        element={
+          <PrivateRoute>
+            <MyFoods />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/add-food"
+        element={
+          <PrivateRoute>
+            <AddFood />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/my-orders"
+        element={
+          <PrivateRoute>
+            <MyOrders />
+          </PrivateRoute>
+        }
+      />
       {/* More routes will be added later */}
     </Routes>
   );

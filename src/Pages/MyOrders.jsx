@@ -1,55 +1,31 @@
-import { useState, useEffect } from 'react';
-import axios from 'axios';
+import React from 'react';
+import { useAuth } from '../context/AuthContext';
 
 const MyOrders = () => {
-  const [orders, setOrders] = useState([]);
-
-  useEffect(() => {
-    const fetchMyOrders = async () => {
-      try {
-        const response = await axios.get('/api/orders/user'); // API to fetch orders for logged-in user
-        setOrders(response.data);
-      } catch (error) {
-        console.error("Error fetching orders", error);
-      }
-    };
-
-    fetchMyOrders();
-  }, []);
-
-  const handleDelete = async (id) => {
-    try {
-      await axios.delete(`/api/orders/${id}`);
-      setOrders(orders.filter((order) => order._id !== id));
-    } catch (error) {
-      console.error("Error deleting order", error);
-    }
-  };
+  const { user } = useAuth();
 
   return (
-    <div className="p-6 bg-white rounded-lg shadow-md">
-      <h2 className="text-2xl font-semibold">My Orders</h2>
-      <div className="mt-4">
-        {orders.length === 0 ? (
-          <p>No orders found.</p>
-        ) : (
-          orders.map((order) => (
-            <div key={order._id} className="flex justify-between items-center bg-gray-100 p-4 rounded-md mb-4">
-              <div>
-                <h3 className="text-xl font-semibold">{order.food.name}</h3>
-                <p>{order.food.category}</p>
-                <span className="text-gray-600">${order.food.price}</span>
-                <p className="text-gray-400">Ordered on: {new Date(order.date).toLocaleDateString()}</p>
-              </div>
-              <button
-                onClick={() => handleDelete(order._id)}
-                className="bg-red-600 text-white py-1 px-3 rounded-md"
-              >
-                Delete
-              </button>
+    <div className="container mx-auto px-4 py-8">
+      <div className="max-w-4xl mx-auto">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-base-content mb-2">My Orders</h1>
+          <p className="text-base-content/60">
+            View all your food orders and purchase history.
+          </p>
+        </div>
+
+        <div className="card bg-base-100 shadow-xl">
+          <div className="card-body text-center">
+            <h2 className="card-title justify-center">🛒 My Orders</h2>
+            <p>This is a protected page. Only logged-in users can see their orders.</p>
+            <p className="text-sm text-base-content/60 mt-4">
+              User: {user?.email}
+            </p>
+            <div className="card-actions justify-center mt-6">
+              <button className="btn btn-primary">View Order History</button>
             </div>
-          ))
-        )}
+          </div>
+        </div>
       </div>
     </div>
   );

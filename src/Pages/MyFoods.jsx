@@ -1,54 +1,31 @@
-import { useState, useEffect } from 'react';
-import axios from 'axios';
+import React from 'react';
+import { useAuth } from '../context/AuthContext';
 
 const MyFoods = () => {
-  const [myFoods, setMyFoods] = useState([]);
-
-  useEffect(() => {
-    const fetchMyFoods = async () => {
-      try {
-        const response = await axios.get('/api/foods/user'); // API to fetch foods added by logged-in user
-        setMyFoods(response.data);
-      } catch (error) {
-        console.error("Error fetching my foods", error);
-      }
-    };
-
-    fetchMyFoods();
-  }, []);
-
-  const handleDelete = async (id) => {
-    try {
-      await axios.delete(`/api/foods/${id}`);
-      setMyFoods(myFoods.filter((food) => food._id !== id));
-    } catch (error) {
-      console.error("Error deleting food", error);
-    }
-  };
+  const { user } = useAuth();
 
   return (
-    <div className="p-6 bg-white rounded-lg shadow-md">
-      <h2 className="text-2xl font-semibold">My Food Items</h2>
-      <div className="mt-4">
-        {myFoods.length === 0 ? (
-          <p>No food items found.</p>
-        ) : (
-          myFoods.map((food) => (
-            <div key={food._id} className="flex justify-between items-center bg-gray-100 p-4 rounded-md mb-4">
-              <div>
-                <h3 className="text-xl font-semibold">{food.name}</h3>
-                <p>{food.category}</p>
-                <span className="text-gray-600">${food.price}</span>
-              </div>
-              <button
-                onClick={() => handleDelete(food._id)}
-                className="bg-red-600 text-white py-1 px-3 rounded-md"
-              >
-                Delete
-              </button>
+    <div className="container mx-auto px-4 py-8">
+      <div className="max-w-4xl mx-auto">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-base-content mb-2">My Foods</h1>
+          <p className="text-base-content/60">
+            Welcome {user?.displayName}! Here are the foods you've added.
+          </p>
+        </div>
+
+        <div className="card bg-base-100 shadow-xl">
+          <div className="card-body text-center">
+            <h2 className="card-title justify-center">🍽️ My Foods</h2>
+            <p>This is a protected page. Only logged-in users can see this.</p>
+            <p className="text-sm text-base-content/60 mt-4">
+              User: {user?.email}
+            </p>
+            <div className="card-actions justify-center mt-6">
+              <button className="btn btn-primary">Add New Food</button>
             </div>
-          ))
-        )}
+          </div>
+        </div>
       </div>
     </div>
   );
