@@ -9,6 +9,7 @@ import MyOrders from '../Pages/MyOrders';
 import PrivateRoute from './PrivateRoute';
 import AllFoods from '../Pages/AllFoods';
 import SingleFood from '../Pages/SingleFood';
+import PurchaseFood from '../Pages/PurchaseFood';
 
 const AppRoutes = () => {
   return (
@@ -45,6 +46,11 @@ const AppRoutes = () => {
           </PrivateRoute>
         }
       />
+      <Route path="/purchase/:id" element={
+        <PrivateRoute>
+          <PurchaseFood />
+        </PrivateRoute>
+      } />
       {/* More routes will be added later */}
     </Routes>
   );
