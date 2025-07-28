@@ -11,6 +11,8 @@ import AllFoods from '../Pages/AllFoods';
 import SingleFood from '../Pages/SingleFood';
 import PurchaseFood from '../Pages/PurchaseFood';
 import UpdateFood from '../Pages/UpdateFood';
+import NotFound from '../Pages/NotFound';
+import Gallery from '../Pages/Gallery';
 
 const AppRoutes = () => {
   return (
@@ -21,6 +23,7 @@ const AppRoutes = () => {
       <Route path="/register" element={<Register />} />
       <Route path="/all-foods" element={<AllFoods />} />
       <Route path="/food/:id" element={<SingleFood />} />
+      <Route path="/gallery" element={<Gallery />} />
 
       {/* Private Routes */}
       <Route
@@ -58,7 +61,10 @@ const AppRoutes = () => {
         </PrivateRoute>
       } />
       {/* More routes will be added later */}
+      {/* 404 Route - এটা সবার শেষে রাখুন */}
+      <Route path="*" element={<NotFound />} />
     </Routes>
+
   );
 };
 
