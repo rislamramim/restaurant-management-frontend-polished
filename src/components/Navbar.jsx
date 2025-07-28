@@ -5,8 +5,6 @@
 
 // const Navbar = () => {
 //   const { user, logout, loading } = useAuth();
-//   console.log('Current user:', user);
-//   console.log('User photoURL:', user?.photoURL);
 //   const navigate = useNavigate();
 
 //   const handleLogout = async () => {
@@ -73,14 +71,19 @@
 //             <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
 //               <div className="w-10 rounded-full">
 //                 <img
-//                   alt="Profile"
-//                   src={user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || 'User')}&background=FF6B35&color=fff`}
+//                   alt={user.name || 'User'}
+//                   src={user.photoURL}
+//                   className="w-full h-full rounded-full object-cover"
+//                   onError={(e) => {
+//                     // Fallback to UI-avatars if image fails
+//                     e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name || user.email)}&background=FF6B35&color=fff`;
+//                   }}
 //                 />
 //               </div>
 //             </div>
 //             <ul tabIndex={0} className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52">
 //               <li className="menu-title">
-//                 <span>{user.displayName || 'User'}</span>
+//                 <span>{user.name || user.email}</span>
 //               </li>
 //               <li>
 //                 <Link to="/my-foods" className="flex items-center gap-2">
@@ -125,14 +128,15 @@
 
 // export default Navbar;
 
-
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FaUser, FaPlus, FaList, FaShoppingCart, FaSignOutAlt } from 'react-icons/fa';
+import { FaUser, FaPlus, FaList, FaShoppingCart, FaSignOutAlt, FaSun, FaMoon } from 'react-icons/fa';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 const Navbar = () => {
   const { user, logout, loading } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -193,6 +197,19 @@ const Navbar = () => {
 
       {/* Auth Section */}
       <div className="navbar-end">
+        {/* Theme Toggle Button */}
+        <button
+          onClick={toggleTheme}
+          className="btn btn-ghost btn-circle mr-2"
+          title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+        >
+          {theme === 'light' ? (
+            <FaMoon className="text-xl text-blue-600" />
+          ) : (
+            <FaSun className="text-xl text-yellow-400" />
+          )}
+        </button>
+
         {user ? (
           // Logged in user - Profile dropdown
           <div className="dropdown dropdown-end">
