@@ -7,6 +7,7 @@ import MyFoods from '../Pages/MyFoods';
 import AddFood from '../Pages/AddFood';
 import MyOrders from '../Pages/MyOrders';
 import PrivateRoute from './PrivateRoute';
+import AllFoods from '../Pages/AllFoods';
 
 const AppRoutes = () => {
   return (
@@ -15,6 +16,7 @@ const AppRoutes = () => {
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/all-foods" element={<AllFoods />} />
 
       {/* Private Routes */}
       <Route
