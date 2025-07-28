@@ -6,6 +6,7 @@ import Register from '../Pages/Register';
 import MyFoods from '../Pages/MyFoods';
 import AddFood from '../Pages/AddFood';
 import MyOrders from '../Pages/MyOrders';
+import PrivateRoute from './PrivateRoute';
 
 const AppRoutes = () => {
   return (
