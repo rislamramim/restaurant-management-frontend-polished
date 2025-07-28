@@ -10,6 +10,7 @@ import PrivateRoute from './PrivateRoute';
 import AllFoods from '../Pages/AllFoods';
 import SingleFood from '../Pages/SingleFood';
 import PurchaseFood from '../Pages/PurchaseFood';
+import UpdateFood from '../Pages/UpdateFood';
 
 const AppRoutes = () => {
   return (
@@ -49,6 +50,11 @@ const AppRoutes = () => {
       <Route path="/purchase/:id" element={
         <PrivateRoute>
           <PurchaseFood />
+        </PrivateRoute>
+      } />
+      <Route path="/update-food/:id" element={
+        <PrivateRoute>
+          <UpdateFood />
         </PrivateRoute>
       } />
       {/* More routes will be added later */}
