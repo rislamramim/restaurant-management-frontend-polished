@@ -67,3 +67,4 @@ const StatsDashboard = () => {
     </div>
   );
 };
+export default StatsDashboard;

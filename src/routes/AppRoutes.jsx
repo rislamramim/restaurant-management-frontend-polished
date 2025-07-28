@@ -13,6 +13,9 @@ import PurchaseFood from '../Pages/PurchaseFood';
 import UpdateFood from '../Pages/UpdateFood';
 import NotFound from '../Pages/NotFound';
 import Gallery from '../Pages/Gallery';
+import UpdateProfile from '../Pages/UpdateProfile';
+import StatsDashboard from '../Pages/StatsDashboard';
+
 
 const AppRoutes = () => {
   return (
@@ -60,7 +63,18 @@ const AppRoutes = () => {
           <UpdateFood />
         </PrivateRoute>
       } />
-      {/* More routes will be added later */}
+      {/* 🆕 New Routes - এই routes গুলো add করুন */}
+      <Route path="/update-profile" element={
+        <PrivateRoute>
+          <UpdateProfile />
+        </PrivateRoute>
+      } />
+
+      <Route path="/admin/dashboard" element={
+        <PrivateRoute>
+          <StatsDashboard />
+        </PrivateRoute>
+      } />
       {/* 404 Route - এটা সবার শেষে রাখুন */}
       <Route path="*" element={<NotFound />} />
     </Routes>

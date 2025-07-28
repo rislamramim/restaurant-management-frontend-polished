@@ -231,6 +231,12 @@ const Navbar = () => {
                 <span>{user.name || user.email}</span>
               </li>
               <li>
+                <Link to="/update-profile" className="flex items-center gap-2">
+                  <FaUser className="text-primary" />
+                  Update Profile
+                </Link>
+              </li>
+              <li>
                 <Link to="/my-foods" className="flex items-center gap-2">
                   <FaList className="text-primary" />
                   My Foods
