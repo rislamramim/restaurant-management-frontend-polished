@@ -95,7 +95,7 @@ const Navbar = () => {
       <div className="navbar bg-base-100 shadow-lg px-4 sticky top-0 z-50">
         <div className="navbar-start">
           <Link to="/" className="btn btn-ghost text-xl font-bold text-primary">
-            <img src="/logo.png" alt="TastyBites Logo" className="mr-2" style={{ width: '24px', height: '24px' }} />
+            <img src="/logo.png" alt="MealMaster Logo" className="mr-2" style={{ width: '24px', height: '24px' }} />
             MealMaster
           </Link>
 
@@ -154,7 +154,9 @@ const Navbar = () => {
 
         {/* Logo with animation */}
         <Link to="/" className="btn btn-ghost text-xl font-bold text-primary hover-scale-105 transition-transform duration-300">
-          <span className="animate-pulse">🍽️</span> TastyBites
+          <span className="animate-pulse">
+            <img src="/logo.png" alt="MealMaster Logo" className="mr-2" style={{ width: '24px', height: '24px' }} />
+          </span> MealMaster
         </Link>
       </div>
 
@@ -264,8 +266,8 @@ const Navbar = () => {
                   <Link
                     to="/admin/dashboard"
                     className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 relative ${isActiveLink('/admin/dashboard')
-                        ? 'bg-error/10 text-error border-l-4 border-error'
-                        : 'hover:bg-error/5 hover:text-error'
+                      ? 'bg-error/10 text-error border-l-4 border-error'
+                      : 'hover:bg-error/5 hover:text-error'
                       }`}
                   >
                     <FaChartLine className="text-error" />
@@ -287,8 +289,8 @@ const Navbar = () => {
                     <Link
                       to={link.path}
                       className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 relative ${isActive
-                          ? 'bg-primary/10 text-primary border-l-4 border-primary'
-                          : `hover:bg-primary/5 hover:text-primary ${link.color}`
+                        ? 'bg-primary/10 text-primary border-l-4 border-primary'
+                        : `hover:bg-primary/5 hover:text-primary ${link.color}`
                         }`}
                     >
                       <IconComponent className={link.color} />
