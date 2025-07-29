@@ -38,36 +38,106 @@ export const AuthProvider = ({ children }) => {
   const githubProvider = new GithubAuthProvider();
 
   // Sync Firebase user with server
+  // const syncUserWithServer = async (firebaseUser) => {
+  //   try {
+  //     const token = await firebaseUser.getIdToken();
+
+  //     const response = await api.post('/auth/sync-user', {
+  //       firebaseUid: firebaseUser.uid,
+  //       name: firebaseUser.displayName || firebaseUser.email.split('@')[0],
+  //       email: firebaseUser.email,
+  //       photoURL: firebaseUser.photoURL
+  //     });
+
+  //     if (response.data.success) {
+  //       // Set user from server response
+  //       setUser(response.data.user);
+  //       localStorage.setItem('serverToken', response.data.token);
+  //       return response.data.user;
+  //     }
+  //   } catch (error) {
+  //     console.error('Failed to sync user with server:', error);
+  //     // Fallback to Firebase user data
+  //     const fallbackUser = {
+  //       id: firebaseUser.uid,
+  //       name: firebaseUser.displayName || firebaseUser.email.split('@')[0],
+  //       email: firebaseUser.email,
+  //       photoURL: firebaseUser.photoURL
+  //     };
+  //     setUser(fallbackUser);
+  //     return fallbackUser;
+  //   }
+  // };
+
+  // Sync Firebase user with server - Updated version
   const syncUserWithServer = async (firebaseUser) => {
     try {
+      console.log('=== CLIENT USER SYNC DEBUG ===');
+      console.log('Firebase user email:', firebaseUser.email);
+
       const token = await firebaseUser.getIdToken();
-      
-      const response = await api.post('/auth/sync-user', {
+
+      const userData = {
         firebaseUid: firebaseUser.uid,
         name: firebaseUser.displayName || firebaseUser.email.split('@')[0],
         email: firebaseUser.email,
         photoURL: firebaseUser.photoURL
-      });
+      };
+
+      console.log('Sending user data to server:', userData);
+
+      const response = await api.post('/auth/sync-user', userData);
 
       if (response.data.success) {
-        // Set user from server response
-        setUser(response.data.user);
+        const serverUser = response.data.user;
+
+        console.log('Server response user:', serverUser);
+        console.log('User role from server:', serverUser.role);
+
+        // Set user with complete server data including role
+        const userWithRole = {
+          id: serverUser.id,
+          name: serverUser.name,
+          email: serverUser.email,
+          photoURL: serverUser.photoURL,
+          role: serverUser.role, // Important: Role from server
+          permissions: serverUser.permissions
+        };
+
+        console.log('Setting user with role:', userWithRole);
+
+        setUser(userWithRole);
+        localStorage.setItem('user', JSON.stringify(userWithRole));
         localStorage.setItem('serverToken', response.data.token);
-        return response.data.user;
+
+        // Show welcome message with role
+        const roleMessage = userWithRole.role === 'admin' ? ' (Admin)' : '';
+        toast.success(`Welcome${roleMessage} ${userWithRole.name}!`);
+
+        console.log('=== CLIENT USER SYNC SUCCESS ===');
+        return userWithRole;
       }
     } catch (error) {
+      console.error('=== CLIENT USER SYNC ERROR ===');
       console.error('Failed to sync user with server:', error);
+
       // Fallback to Firebase user data
       const fallbackUser = {
         id: firebaseUser.uid,
         name: firebaseUser.displayName || firebaseUser.email.split('@')[0],
         email: firebaseUser.email,
-        photoURL: firebaseUser.photoURL
+        photoURL: firebaseUser.photoURL,
+        role: 'user' // Default role for fallback
       };
+
+      console.log('Using fallback user:', fallbackUser);
       setUser(fallbackUser);
+      localStorage.setItem('user', JSON.stringify(fallbackUser));
+
       return fallbackUser;
     }
   };
+
 
   // Register with Email/Password
   const register = async (email, password, name, photoURL) => {
@@ -75,7 +145,7 @@ export const AuthProvider = ({ children }) => {
     try {
       // Firebase registration
       const result = await createUserWithEmailAndPassword(auth, email, password);
-      
+
       // Update Firebase profile
       await updateProfile(result.user, {
         displayName: name,
@@ -84,7 +154,7 @@ export const AuthProvider = ({ children }) => {
 
       // Sync with server
       await syncUserWithServer(result.user);
-      
+
       toast.success('Registration successful!');
       return result;
     } catch (error) {
@@ -101,10 +171,10 @@ export const AuthProvider = ({ children }) => {
     setLoading(true);
     try {
       const result = await signInWithEmailAndPassword(auth, email, password);
-      
+
       // Sync with server
       await syncUserWithServer(result.user);
-      
+
       toast.success('Login successful!');
       return result;
     } catch (error) {
@@ -121,10 +191,10 @@ export const AuthProvider = ({ children }) => {
     setLoading(true);
     try {
       const result = await signInWithPopup(auth, googleProvider);
-      
+
       // Sync with server
       await syncUserWithServer(result.user);
-      
+
       toast.success('Google login successful!');
       return result;
     } catch (error) {
@@ -141,10 +211,10 @@ export const AuthProvider = ({ children }) => {
     setLoading(true);
     try {
       const result = await signInWithPopup(auth, githubProvider);
-      
+
       // Sync with server
       await syncUserWithServer(result.user);
-      
+
       toast.success('GitHub login successful!');
       return result;
     } catch (error) {
@@ -187,7 +257,18 @@ export const AuthProvider = ({ children }) => {
 
     return () => unsubscribe();
   }, []);
-
+  // Update user profile function
+  const updateUserProfile = async (profileData) => {
+    try {
+      const updatedUser = { ...user, ...profileData };
+      setUser(updatedUser);
+      localStorage.setItem('user', JSON.stringify(updatedUser));
+      return updatedUser;
+    } catch (error) {
+      console.error('Failed to update user profile:', error);
+      throw error;
+    }
+  };
   const authInfo = {
     user,
     loading,
@@ -195,7 +276,8 @@ export const AuthProvider = ({ children }) => {
     login,
     googleLogin,
     githubLogin,
-    logout
+    logout,
+    updateUserProfile
   };
 
   return (

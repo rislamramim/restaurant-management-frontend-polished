@@ -229,6 +229,10 @@ const Navbar = () => {
             <ul tabIndex={0} className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52">
               <li className="menu-title">
                 <span>{user.name || user.email}</span>
+                {/* Role badge add করুন */}
+                <span className={`badge badge-xs ${user.role === 'admin' ? 'badge-error' : 'badge-primary'}`}>
+                  {user.role || 'user'}
+                </span>
               </li>
               <li>
                 <Link to="/update-profile" className="flex items-center gap-2">
