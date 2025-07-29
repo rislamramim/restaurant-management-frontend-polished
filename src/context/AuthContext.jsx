@@ -233,6 +233,8 @@ export const AuthProvider = ({ children }) => {
       await signOut(auth);
       setUser(null);
       localStorage.removeItem('serverToken');
+      localStorage.removeItem('user');
+      window.location.href = '/';
       toast.success('Logout successful!');
     } catch (error) {
       console.error('Logout error:', error);
