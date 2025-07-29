@@ -96,7 +96,7 @@ const Navbar = () => {
         <div className="navbar-start">
           <Link to="/" className="btn btn-ghost text-xl font-bold text-primary">
             <img src="/logo.png" alt="MealMaster Logo" className="mr-2" style={{ width: '24px', height: '24px' }} />
-            MealMaster
+            TastyBites
           </Link>
 
         </div>
@@ -156,7 +156,7 @@ const Navbar = () => {
         <Link to="/" className="btn btn-ghost text-xl font-bold text-primary hover-scale-105 transition-transform duration-300">
           <span className="animate-pulse">
             <img src="/logo.png" alt="MealMaster Logo" className="mr-2" style={{ width: '24px', height: '24px' }} />
-          </span> MealMaster
+          </span> TastyBites
         </Link>
       </div>
 

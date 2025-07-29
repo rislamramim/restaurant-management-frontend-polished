@@ -72,7 +72,7 @@ const Footer = () => {
               >
                 <img src="/logo.png" alt="TastyBites Logo" className="mr-2" style={{ width: '24px', height: '24px' }} />
               </motion.span>
-              <span className="text-2xl font-bold text-primary">Meal Master</span>
+              <span className="text-2xl font-bold text-primary">Tasty Bites</span>
             </motion.div>
             <p className="text-sm text-base-content/70 text-center lg:text-left max-w-xs">
               Your favorite restaurant management platform bringing delicious food to your doorstep.
