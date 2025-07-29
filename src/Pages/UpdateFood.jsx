@@ -60,13 +60,13 @@ const UpdateFood = () => {
           return;
         }
 
-        console.log('Fetching food data for ID:', id);
+        // console.log('Fetching food data for ID:', id);
         
         const response = await axios.get(`https://restaurant-management-server-tan.vercel.app/foods/${id}`);
         
         if (response.data.success) {
           const food = response.data.data;
-          console.log('Food data loaded:', food);
+          // console.log('Food data loaded:', food);
           
           // Check if current user is the owner
           if (food.addedBy?.email !== user?.email) {
@@ -224,7 +224,7 @@ const UpdateFood = () => {
         tags: formData.tags
       };
       
-      console.log('Updating food with data:', updateData);
+      // console.log('Updating food with data:', updateData);
       
       const response = await axios.put(
         `https://restaurant-management-server-tan.vercel.app/foods/${id}`,

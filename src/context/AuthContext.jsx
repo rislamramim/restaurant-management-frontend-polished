@@ -41,8 +41,8 @@ export const AuthProvider = ({ children }) => {
 
   const syncUserWithServer = async (firebaseUser) => {
     try {
-      console.log('=== CLIENT USER SYNC DEBUG ===');
-      console.log('Firebase user email:', firebaseUser.email);
+      // console.log('=== CLIENT USER SYNC DEBUG ===');
+      // console.log('Firebase user email:', firebaseUser.email);
 
       const token = await firebaseUser.getIdToken();
 
@@ -53,15 +53,15 @@ export const AuthProvider = ({ children }) => {
         photoURL: firebaseUser.photoURL
       };
 
-      console.log('Sending user data to server:', userData);
+      // console.log('Sending user data to server:', userData);
 
       const response = await api.post('/auth/sync-user', userData);
 
       if (response.data.success) {
         const serverUser = response.data.user;
 
-        console.log('Server response user:', serverUser);
-        console.log('User role from server:', serverUser.role);
+        // console.log('Server response user:', serverUser);
+        // console.log('User role from server:', serverUser.role);
 
         // Set user with complete server data including role
         const userWithRole = {
@@ -73,7 +73,7 @@ export const AuthProvider = ({ children }) => {
           permissions: serverUser.permissions
         };
 
-        console.log('Setting user with role:', userWithRole);
+        // console.log('Setting user with role:', userWithRole);
 
         setUser(userWithRole);
         localStorage.setItem('user', JSON.stringify(userWithRole));
@@ -83,7 +83,7 @@ export const AuthProvider = ({ children }) => {
         const roleMessage = userWithRole.role === 'admin' ? ' (Admin)' : '';
         toast.success(`Welcome${roleMessage} ${userWithRole.name}!`);
 
-        console.log('=== CLIENT USER SYNC SUCCESS ===');
+        // console.log('=== CLIENT USER SYNC SUCCESS ===');
         return userWithRole;
       }
     } catch (error) {
@@ -99,7 +99,7 @@ export const AuthProvider = ({ children }) => {
         role: 'user' // Default role for fallback
       };
 
-      console.log('Using fallback user:', fallbackUser);
+      // console.log('Using fallback user:', fallbackUser);
       setUser(fallbackUser);
       localStorage.setItem('user', JSON.stringify(fallbackUser));
 
@@ -222,7 +222,7 @@ export const AuthProvider = ({ children }) => {
     if (savedUser && savedToken) {
       try {
         const parsedUser = JSON.parse(savedUser);
-        console.log('Loading user from localStorage:', parsedUser);
+        // console.log('Loading user from localStorage:', parsedUser);
         setUser(parsedUser);
       } catch (error) {
         console.error('Failed to parse saved user:', error);

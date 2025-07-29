@@ -19,7 +19,7 @@ const UpdateProfile = () => {
 
   // Load user data when component mounts or user changes
   useEffect(() => {
-    console.log('UpdateProfile: Loading user data:', user);
+    // console.log('UpdateProfile: Loading user data:', user);
     
     if (user) {
       setFormData({
@@ -47,7 +47,7 @@ const UpdateProfile = () => {
 
         if (response.data.success) {
           const serverUser = response.data.user;
-          console.log('Fresh user data from server:', serverUser);
+          // console.log('Fresh user data from server:', serverUser);
           
           setFormData({
             name: serverUser.name || '',
@@ -93,7 +93,7 @@ const UpdateProfile = () => {
         return;
       }
       
-      console.log('Updating profile with data:', formData);
+      // console.log('Updating profile with data:', formData);
       
       const response = await axios.put(
         'https://restaurant-management-server-tan.vercel.app/auth/update-profile',
@@ -107,7 +107,7 @@ const UpdateProfile = () => {
       );
 
       if (response.data.success) {
-        console.log('Profile updated successfully:', response.data);
+        // console.log('Profile updated successfully:', response.data);
         
         // Update AuthContext user data
         const updatedUserData = {

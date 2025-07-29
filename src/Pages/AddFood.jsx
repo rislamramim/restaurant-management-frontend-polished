@@ -163,7 +163,7 @@ const AddFood = () => {
         purchaseCount: 0
       };
       
-      console.log('Submitting food data:', foodData);
+      // console.log('Submitting food data:', foodData);
       
       const response = await axios.post(
         'https://restaurant-management-server-tan.vercel.app/foods',
