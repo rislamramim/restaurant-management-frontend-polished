@@ -95,8 +95,10 @@ const Navbar = () => {
       <div className="navbar bg-base-100 shadow-lg px-4 sticky top-0 z-50">
         <div className="navbar-start">
           <Link to="/" className="btn btn-ghost text-xl font-bold text-primary">
-            🍽️ TastyBites
+            <img src="/logo.png" alt="TastyBites Logo" className="mr-2" style={{ width: '24px', height: '24px' }} />
+            MealMaster
           </Link>
+
         </div>
         <div className="navbar-end">
           <span className="loading loading-spinner loading-md"></span>
@@ -115,30 +117,30 @@ const Navbar = () => {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16"></path>
             </svg>
           </div>
-          
+
           <ul tabIndex={0} className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow-xl bg-base-100 rounded-xl w-60 border border-base-200">
             {navLinks.map((link) => {
               const IconComponent = link.icon;
               const isActive = isActiveLink(link.path);
-              
+
               return (
                 <li key={link.path}>
-                  <Link 
+                  <Link
                     to={link.path}
                     className={`
                       flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 relative
-                      ${isActive 
-                        ? `${link.activeColor} ${link.bgColor} shadow-md border-l-4 ${link.borderColor}` 
+                      ${isActive
+                        ? `${link.activeColor} ${link.bgColor} shadow-md border-l-4 ${link.borderColor}`
                         : `${link.color} hover:${link.bgColor} hover-scale-102`
                       }
                     `}
                   >
                     <IconComponent className={`text-lg ${isActive ? 'animate-pulse' : ''}`} />
                     <span className="font-medium">{link.label}</span>
-                    
+
                     {/* Active indicator for mobile */}
                     {isActive && (
-                      <div 
+                      <div
                         className="absolute right-2 w-2 h-2 rounded-full animate-pulse"
                         style={{ backgroundColor: link.hexColor }}
                       />
@@ -162,7 +164,7 @@ const Navbar = () => {
           {navLinks.map((link) => {
             const IconComponent = link.icon;
             const isActive = isActiveLink(link.path);
-            
+
             return (
               <Link
                 key={link.path}
@@ -170,8 +172,8 @@ const Navbar = () => {
                 className={`
                   relative px-6 py-3 rounded-lg font-semibold transition-all duration-300 transform
                   flex items-center gap-2 min-w-[120px] justify-center nav-link-active
-                  ${isActive 
-                    ? `${link.activeColor} ${link.bgColor} shadow-lg scale-105 border-2 ${link.borderColor}` 
+                  ${isActive
+                    ? `${link.activeColor} ${link.bgColor} shadow-lg scale-105 border-2 ${link.borderColor}`
                     : `${link.color} hover:${link.bgColor} hover-scale-102 border-2 border-transparent hover:${link.borderColor}`
                   }
                 `}
@@ -179,10 +181,10 @@ const Navbar = () => {
               >
                 <IconComponent className={`text-lg ${isActive ? 'animate-pulse' : ''}`} />
                 <span>{link.label}</span>
-                
+
                 {/* Dynamic Animated underline */}
                 {isActive && (
-                  <div 
+                  <div
                     className="absolute bottom-0 left-1/2 transform -translate-x-1/2 h-1 rounded-full animate-pulse"
                     style={{
                       width: '80%',
@@ -190,12 +192,12 @@ const Navbar = () => {
                     }}
                   />
                 )}
-                
+
                 {/* Glow effect for active link */}
                 {isActive && (
-                  <div 
+                  <div
                     className={`absolute inset-0 rounded-lg opacity-20 ${link.bgColor} animate-ping`}
-                    style={{animationDuration: '2s'}}
+                    style={{ animationDuration: '2s' }}
                   />
                 )}
               </Link>
@@ -215,9 +217,9 @@ const Navbar = () => {
           {theme === 'light' ? (
             <FaMoon className="text-xl text-blue-600 hover:text-blue-700 transition-colors animate-pulse" />
           ) : (
-            <FaSun className="text-xl text-yellow-400 hover:text-yellow-500 transition-colors animate-spin" style={{animationDuration: '3s'}} />
+            <FaSun className="text-xl text-yellow-400 hover:text-yellow-500 transition-colors animate-spin" style={{ animationDuration: '3s' }} />
           )}
-          
+
           {/* Theme toggle indicator */}
           <div className={`absolute -bottom-1 -right-1 w-3 h-3 rounded-full ${theme === 'light' ? 'bg-blue-500' : 'bg-yellow-400'} animate-bounce`} />
         </button>
@@ -236,11 +238,11 @@ const Navbar = () => {
                   }}
                 />
               </div>
-              
+
               {/* Online indicator */}
               <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-base-100 animate-pulse" />
             </div>
-            
+
             <ul tabIndex={0} className="menu menu-sm dropdown-content mt-3 z-[1] p-3 shadow-xl bg-base-100 rounded-xl w-64 border border-base-200 animate-slideInDown">
               {/* User Info Header */}
               <li className="menu-title px-4 py-3 border-b border-base-200 mb-2">
@@ -255,17 +257,16 @@ const Navbar = () => {
                   </div>
                 </div>
               </li>
-              
+
               {/* Admin Dashboard Link */}
               {user && user.role === 'admin' && (
                 <li>
-                  <Link 
-                    to="/admin/dashboard" 
-                    className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 relative ${
-                      isActiveLink('/admin/dashboard') 
-                        ? 'bg-error/10 text-error border-l-4 border-error' 
+                  <Link
+                    to="/admin/dashboard"
+                    className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 relative ${isActiveLink('/admin/dashboard')
+                        ? 'bg-error/10 text-error border-l-4 border-error'
                         : 'hover:bg-error/5 hover:text-error'
-                    }`}
+                      }`}
                   >
                     <FaChartLine className="text-error" />
                     <span className="font-medium">Admin Dashboard</span>
@@ -275,26 +276,25 @@ const Navbar = () => {
                   </Link>
                 </li>
               )}
-              
+
               {/* Profile Links */}
               {profileLinks.map((link) => {
                 const IconComponent = link.icon;
                 const isActive = isActiveLink(link.path);
-                
+
                 return (
                   <li key={link.path}>
-                    <Link 
-                      to={link.path} 
-                      className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 relative ${
-                        isActive 
-                          ? 'bg-primary/10 text-primary border-l-4 border-primary' 
+                    <Link
+                      to={link.path}
+                      className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 relative ${isActive
+                          ? 'bg-primary/10 text-primary border-l-4 border-primary'
                           : `hover:bg-primary/5 hover:text-primary ${link.color}`
-                      }`}
+                        }`}
                     >
                       <IconComponent className={link.color} />
                       <span className="font-medium">{link.label}</span>
                       {isActive && (
-                        <div 
+                        <div
                           className="absolute right-2 w-2 h-2 rounded-full animate-pulse"
                           style={{ backgroundColor: link.hexColor }}
                         />
@@ -303,9 +303,9 @@ const Navbar = () => {
                   </li>
                 );
               })}
-              
+
               <div className="divider my-2"></div>
-              
+
               {/* Logout Button */}
               <li>
                 <button

@@ -1,10 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  FaFacebookF, 
-  FaTwitter, 
-  FaInstagram, 
-  FaYoutube, 
+import {
+  FaFacebookF,
+  FaTwitter,
+  FaInstagram,
+  FaYoutube,
   FaLinkedinIn,
   FaHeart
 } from 'react-icons/fa';
@@ -43,7 +43,7 @@ const Footer = () => {
   ];
 
   return (
-    <motion.footer 
+    <motion.footer
       className="bg-base-200 text-base-content py-8"
       initial="hidden"
       whileInView="visible"
@@ -51,16 +51,16 @@ const Footer = () => {
       variants={containerVariants}
     >
       <div className="container mx-auto px-4">
-        
+
         {/* Main Footer Content */}
         <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
-          
+
           {/* Brand Section */}
-          <motion.div 
+          <motion.div
             className="flex flex-col items-center lg:items-start"
             variants={itemVariants}
           >
-            <motion.div 
+            <motion.div
               className="flex items-center gap-2 mb-2"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.3 }}
@@ -70,9 +70,9 @@ const Footer = () => {
                 animate={{ rotate: [0, 10, -10, 0] }}
                 transition={{ duration: 2, repeat: Infinity, repeatDelay: 5 }}
               >
-                🍽️
+                <img src="/logo.png" alt="TastyBites Logo" className="mr-2" style={{ width: '24px', height: '24px' }} />
               </motion.span>
-              <span className="text-2xl font-bold text-primary">TastyBites</span>
+              <span className="text-2xl font-bold text-primary">Meal Master</span>
             </motion.div>
             <p className="text-sm text-base-content/70 text-center lg:text-left max-w-xs">
               Your favorite restaurant management platform bringing delicious food to your doorstep.
@@ -80,7 +80,7 @@ const Footer = () => {
           </motion.div>
 
           {/* Social Media Icons */}
-          <motion.div 
+          <motion.div
             className="flex items-center gap-3"
             variants={itemVariants}
           >
@@ -100,7 +100,7 @@ const Footer = () => {
           </motion.div>
 
           {/* Legal Links */}
-          <motion.div 
+          <motion.div
             className="flex items-center"
             variants={itemVariants}
           >
@@ -109,19 +109,19 @@ const Footer = () => {
         </div>
 
         {/* Bottom Copyright */}
-        <motion.div 
+        <motion.div
           className="border-t border-base-content/10 mt-6 pt-4"
           variants={itemVariants}
         >
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-base-content/60">
-            <motion.p 
+            <motion.p
               className="flex items-center gap-2"
               whileHover={{ scale: 1.02 }}
             >
               © {currentYear} TastyBites. All rights reserved.
             </motion.p>
-            
-            <motion.p 
+
+            <motion.p
               className="flex items-center gap-1"
               whileHover={{ scale: 1.02 }}
             >
