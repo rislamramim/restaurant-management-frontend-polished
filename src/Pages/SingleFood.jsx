@@ -17,7 +17,7 @@ const SingleFood = () => {
     const fetchFood = async () => {
       try {
         setLoading(true);
-        const response = await axios.get(`http://localhost:5000/foods/${id}`);
+        const response = await axios.get(`https://restaurant-management-server-tan.vercel.app/foods/${id}`);
         
         if (response.data.success) {
           setFood(response.data.data);

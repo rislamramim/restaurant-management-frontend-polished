@@ -89,7 +89,7 @@ const StatsDashboard = () => {
         setLoading(true);
         const token = localStorage.getItem('serverToken');
 
-        const response = await axios.get('http://localhost:5000/admin/stats', {
+        const response = await axios.get('https://restaurant-management-server-tan.vercel.app/admin/stats', {
           headers: { Authorization: `Bearer ${token}` }
         });
 

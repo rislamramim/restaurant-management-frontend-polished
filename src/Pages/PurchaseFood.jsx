@@ -19,7 +19,7 @@ const PurchaseFood = () => {
     const fetchFood = async () => {
       try {
         setLoading(true);
-        const response = await axios.get(`http://localhost:5000/foods/${id}`);
+        const response = await axios.get(`https://restaurant-management-server-tan.vercel.app/foods/${id}`);
         
         if (response.data.success) {
           const foodData = response.data.data;
@@ -84,7 +84,7 @@ const PurchaseFood = () => {
 
       
       const response = await axios.post(
-        'http://localhost:5000/orders',
+        'https://restaurant-management-server-tan.vercel.app/orders',
         {
           foodId: food._id,
           quantity: quantity

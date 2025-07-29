@@ -25,7 +25,7 @@ const Home = () => {
   const fetchStats = async () => {
     try {
       // Fetch foods count from existing API
-      const foodsResponse = await axios.get('http://localhost:5000/foods');
+      const foodsResponse = await axios.get('https://restaurant-management-server-tan.vercel.app/foods');
       if (foodsResponse.data.success) {
         const totalFoods = foodsResponse.data.data.length;
         

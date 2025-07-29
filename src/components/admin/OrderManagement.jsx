@@ -17,7 +17,7 @@ const OrderManagement = () => {
       setLoading(true);
       const token = localStorage.getItem('serverToken');
       
-      const response = await axios.get('http://localhost:5000/admin/orders', {
+      const response = await axios.get('https://restaurant-management-server-tan.vercel.app/admin/orders', {
         headers: { Authorization: `Bearer ${token}` }
       });
       
@@ -39,7 +39,7 @@ const OrderManagement = () => {
       const token = localStorage.getItem('serverToken');
       
       const response = await axios.delete(
-        `http://localhost:5000/orders/${orderId}`,
+        `https://restaurant-management-server-tan.vercel.app/orders/${orderId}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       

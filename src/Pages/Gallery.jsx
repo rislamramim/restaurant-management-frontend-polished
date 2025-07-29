@@ -41,7 +41,7 @@ const Gallery = () => {
     const fetchFoods = async () => {
       try {
         setLoading(true);
-        const response = await axios.get('http://localhost:5000/foods');
+        const response = await axios.get('https://restaurant-management-server-tan.vercel.app/foods');
         
         if (response.data.success) {
           const foodsData = response.data.data;

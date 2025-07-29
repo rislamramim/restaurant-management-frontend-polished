@@ -24,7 +24,7 @@ const MyFoods = () => {
       try {
         setLoading(true);
         
-        const response = await axios.get(`http://localhost:5000/foods/user-foods/${user.email}`);
+        const response = await axios.get(`https://restaurant-management-server-tan.vercel.app/foods/user-foods/${user.email}`);
 
         if (response.data.success) {
           setFoods(response.data.data);

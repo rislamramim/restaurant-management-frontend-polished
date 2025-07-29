@@ -17,7 +17,7 @@ const UserManagement = () => {
       setLoading(true);
       const token = localStorage.getItem('serverToken');
       
-      const response = await axios.get('http://localhost:5000/admin/users', {
+      const response = await axios.get('https://restaurant-management-server-tan.vercel.app/admin/users', {
         headers: { Authorization: `Bearer ${token}` }
       });
       
@@ -37,7 +37,7 @@ const UserManagement = () => {
       const token = localStorage.getItem('serverToken');
       
       const response = await axios.put(
-        `http://localhost:5000/admin/users/${userId}/role`,
+        `https://restaurant-management-server-tan.vercel.app/admin/users/${userId}/role`,
         { role: newRole },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -59,7 +59,7 @@ const UserManagement = () => {
       const token = localStorage.getItem('serverToken');
       
       const response = await axios.delete(
-        `http://localhost:5000/admin/users/${userId}`,
+        `https://restaurant-management-server-tan.vercel.app/admin/users/${userId}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       

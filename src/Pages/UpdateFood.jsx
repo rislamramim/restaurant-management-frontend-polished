@@ -62,7 +62,7 @@ const UpdateFood = () => {
 
         console.log('Fetching food data for ID:', id);
         
-        const response = await axios.get(`http://localhost:5000/foods/${id}`);
+        const response = await axios.get(`https://restaurant-management-server-tan.vercel.app/foods/${id}`);
         
         if (response.data.success) {
           const food = response.data.data;
@@ -227,7 +227,7 @@ const UpdateFood = () => {
       console.log('Updating food with data:', updateData);
       
       const response = await axios.put(
-        `http://localhost:5000/foods/${id}`,
+        `https://restaurant-management-server-tan.vercel.app/foods/${id}`,
         updateData,
         {
           headers: {

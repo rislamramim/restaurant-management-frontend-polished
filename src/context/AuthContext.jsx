@@ -25,7 +25,7 @@ export const useAuth = () => {
 
 // Create axios instance for API calls
 const api = axios.create({
-  baseURL: 'http://localhost:5000',
+  baseURL: 'https://restaurant-management-server-tan.vercel.app',
   timeout: 10000,
 });
 

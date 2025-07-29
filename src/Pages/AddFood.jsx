@@ -166,7 +166,7 @@ const AddFood = () => {
       console.log('Submitting food data:', foodData);
       
       const response = await axios.post(
-        'http://localhost:5000/foods',
+        'https://restaurant-management-server-tan.vercel.app/foods',
         foodData,
         {
           headers: {

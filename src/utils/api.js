@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 
 // Create axios instance
 const api = axios.create({
-  baseURL: import.meta.env.VITE_SERVER_URL || 'http://localhost:5000',
+  baseURL: import.meta.env.VITE_SERVER_URL || 'https://restaurant-management-server-tan.vercel.app',
   timeout: 10000,
 });
 

@@ -17,7 +17,7 @@ const FoodManagement = () => {
   const fetchFoods = async () => {
     try {
       setLoading(true);
-      const response = await axios.get('http://localhost:5000/foods');
+      const response = await axios.get('https://restaurant-management-server-tan.vercel.app/foods');
       
       if (response.data.success) {
         setFoods(response.data.data);
@@ -37,7 +37,7 @@ const FoodManagement = () => {
       const token = localStorage.getItem('serverToken');
       
       const response = await axios.delete(
-        `http://localhost:5000/foods/${foodId}`,
+        `https://restaurant-management-server-tan.vercel.app/foods/${foodId}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       

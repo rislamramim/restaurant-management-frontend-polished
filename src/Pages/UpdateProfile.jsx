@@ -39,7 +39,7 @@ const UpdateProfile = () => {
         const token = localStorage.getItem('serverToken');
         if (!token) return;
 
-        const response = await axios.get('http://localhost:5000/auth/me', {
+        const response = await axios.get('https://restaurant-management-server-tan.vercel.app/auth/me', {
           headers: {
             Authorization: `Bearer ${token}`
           }
@@ -96,7 +96,7 @@ const UpdateProfile = () => {
       console.log('Updating profile with data:', formData);
       
       const response = await axios.put(
-        'http://localhost:5000/auth/update-profile',
+        'https://restaurant-management-server-tan.vercel.app/auth/update-profile',
         formData,
         {
           headers: {
