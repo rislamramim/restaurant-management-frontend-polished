@@ -8,6 +8,7 @@ import FeaturesSection from '../components/home/FeaturesSection';
 import TestimonialsSection from '../components/home/TestimonialsSection';
 import CTASection from '../components/home/CTASection';
 import NewsletterSection from '../components/home/NewsletterSection';
+import ContactInfo from './ContactInfo'; // Import ContactInfo
 
 const Home = () => {
   const [stats, setStats] = useState({
@@ -100,6 +101,11 @@ const Home = () => {
       
       <motion.div variants={sectionVariants}>
         <NewsletterSection />
+      </motion.div>
+      
+      {/* Add ContactInfo section before Footer */}
+      <motion.div variants={sectionVariants}>
+        <ContactInfo />
       </motion.div>
     </motion.div>
   );

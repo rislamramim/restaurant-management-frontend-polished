@@ -38,38 +38,7 @@ export const AuthProvider = ({ children }) => {
   const githubProvider = new GithubAuthProvider();
 
   // Sync Firebase user with server
-  // const syncUserWithServer = async (firebaseUser) => {
-  //   try {
-  //     const token = await firebaseUser.getIdToken();
 
-  //     const response = await api.post('/auth/sync-user', {
-  //       firebaseUid: firebaseUser.uid,
-  //       name: firebaseUser.displayName || firebaseUser.email.split('@')[0],
-  //       email: firebaseUser.email,
-  //       photoURL: firebaseUser.photoURL
-  //     });
-
-  //     if (response.data.success) {
-  //       // Set user from server response
-  //       setUser(response.data.user);
-  //       localStorage.setItem('serverToken', response.data.token);
-  //       return response.data.user;
-  //     }
-  //   } catch (error) {
-  //     console.error('Failed to sync user with server:', error);
-  //     // Fallback to Firebase user data
-  //     const fallbackUser = {
-  //       id: firebaseUser.uid,
-  //       name: firebaseUser.displayName || firebaseUser.email.split('@')[0],
-  //       email: firebaseUser.email,
-  //       photoURL: firebaseUser.photoURL
-  //     };
-  //     setUser(fallbackUser);
-  //     return fallbackUser;
-  //   }
-  // };
-
-  // Sync Firebase user with server - Updated version
   const syncUserWithServer = async (firebaseUser) => {
     try {
       console.log('=== CLIENT USER SYNC DEBUG ===');

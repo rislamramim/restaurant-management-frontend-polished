@@ -63,7 +63,7 @@ const AppRoutes = () => {
           <UpdateFood />
         </PrivateRoute>
       } />
-      {/* 🆕 New Routes - এই routes গুলো add করুন */}
+
       <Route path="/update-profile" element={
         <PrivateRoute>
           <UpdateProfile />
@@ -75,7 +75,7 @@ const AppRoutes = () => {
           <StatsDashboard />
         </PrivateRoute>
       } />
-      {/* 404 Route - এটা সবার শেষে রাখুন */}
+
       <Route path="*" element={<NotFound />} />
     </Routes>
 
