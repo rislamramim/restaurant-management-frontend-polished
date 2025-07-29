@@ -1,8 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { FaUsers, FaUtensils, FaShoppingCart, FaChartLine, FaCrown, FaUserFriends } from 'react-icons/fa';
+import { FaChartLine } from 'react-icons/fa';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
+
+// Import child components
+import StatsOverview from '../components/admin/StatsOverview';
+import UserManagement from '../components/admin/UserManagement';
+import FoodManagement from '../components/admin/FoodManagement';
+import OrderManagement from '../components/admin/OrderManagement';
+import RecentActivity from '../components/admin/RecentActivity';
 
 const StatsDashboard = () => {
   const { user } = useAuth();
@@ -23,6 +30,7 @@ const StatsDashboard = () => {
     }
   });
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState('overview');
 
   useEffect(() => {
     const fetchStats = async () => {
@@ -31,16 +39,12 @@ const StatsDashboard = () => {
         const token = localStorage.getItem('serverToken');
         
         const response = await axios.get('http://localhost:5000/admin/stats', {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
+          headers: { Authorization: `Bearer ${token}` }
         });
         
         if (response.data.success) {
           setStats(response.data.data);
           toast.success('Dashboard data loaded successfully');
-        } else {
-          toast.error('Failed to load dashboard data');
         }
       } catch (error) {
         console.error('Failed to fetch stats:', error);
@@ -93,127 +97,54 @@ const StatsDashboard = () => {
           </p>
         </div>
 
-        {/* Overview Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <div className="stat bg-base-200 rounded-lg shadow-lg">
-            <div className="stat-figure text-primary">
-              <FaUsers className="text-3xl" />
-            </div>
-            <div className="stat-title">Total Users</div>
-            <div className="stat-value text-primary">{stats.overview.totalUsers}</div>
-            <div className="stat-desc">Registered users</div>
-          </div>
-
-          <div className="stat bg-base-200 rounded-lg shadow-lg">
-            <div className="stat-figure text-secondary">
-              <FaUtensils className="text-3xl" />
-            </div>
-            <div className="stat-title">Total Foods</div>
-            <div className="stat-value text-secondary">{stats.overview.totalFoods}</div>
-            <div className="stat-desc">Available items</div>
-          </div>
-
-          <div className="stat bg-base-200 rounded-lg shadow-lg">
-            <div className="stat-figure text-accent">
-              <FaShoppingCart className="text-3xl" />
-            </div>
-            <div className="stat-title">Total Orders</div>
-            <div className="stat-value text-accent">{stats.overview.totalOrders}</div>
-            <div className="stat-desc">Completed orders</div>
-          </div>
-
-          <div className="stat bg-base-200 rounded-lg shadow-lg">
-            <div className="stat-figure text-success">
-              <span className="text-3xl">৳</span>
-            </div>
-            <div className="stat-title">Total Revenue</div>
-            <div className="stat-value text-success">৳{stats.overview.totalRevenue}</div>
-            <div className="stat-desc">Total earnings</div>
-          </div>
+        {/* Tab Navigation */}
+        <div className="tabs tabs-boxed justify-center mb-8">
+          <button 
+            className={`tab ${activeTab === 'overview' ? 'tab-active' : ''}`}
+            onClick={() => setActiveTab('overview')}
+          >
+            Overview
+          </button>
+          <button 
+            className={`tab ${activeTab === 'users' ? 'tab-active' : ''}`}
+            onClick={() => setActiveTab('users')}
+          >
+            Users
+          </button>
+          <button 
+            className={`tab ${activeTab === 'foods' ? 'tab-active' : ''}`}
+            onClick={() => setActiveTab('foods')}
+          >
+            Foods
+          </button>
+          <button 
+            className={`tab ${activeTab === 'orders' ? 'tab-active' : ''}`}
+            onClick={() => setActiveTab('orders')}
+          >
+            Orders
+          </button>
         </div>
 
-        {/* User Roles */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-          <div className="card bg-base-200 shadow-lg">
-            <div className="card-body">
-              <h2 className="card-title flex items-center gap-2">
-                <FaCrown className="text-warning" />
-                User Roles Distribution
-              </h2>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="flex items-center gap-2">
-                    <FaCrown className="text-error" />
-                    Admins
-                  </span>
-                  <span className="badge badge-error">{stats.userRoles.admins}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="flex items-center gap-2">
-                    <FaUserFriends className="text-primary" />
-                    Users
-                  </span>
-                  <span className="badge badge-primary">{stats.userRoles.users}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="card bg-base-200 shadow-lg">
-            <div className="card-body">
-              <h2 className="card-title">Quick Actions</h2>
-              <div className="space-y-2">
-                <button className="btn btn-primary btn-sm w-full">
-                  View All Users
-                </button>
-                <button className="btn btn-secondary btn-sm w-full">
-                  View All Orders
-                </button>
-                <button className="btn btn-accent btn-sm w-full">
-                  System Settings
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Recent Activity */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Recent Foods */}
-          <div className="card bg-base-200 shadow-lg">
-            <div className="card-body">
-              <h2 className="card-title">Recent Foods Added</h2>
-              <div className="space-y-2">
-                {stats.recentActivity.recentFoods.slice(0, 5).map((food, index) => (
-                  <div key={index} className="flex justify-between items-center p-2 bg-base-100 rounded">
-                    <div>
-                      <p className="font-medium">{food.name}</p>
-                      <p className="text-sm text-base-content/60">by {food.addedBy?.name}</p>
-                    </div>
-                    <span className="text-sm text-primary">৳{food.price}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Recent Orders */}
-          <div className="card bg-base-200 shadow-lg">
-            <div className="card-body">
-              <h2 className="card-title">Recent Orders</h2>
-              <div className="space-y-2">
-                {stats.recentActivity.recentOrders.slice(0, 5).map((order, index) => (
-                  <div key={index} className="flex justify-between items-center p-2 bg-base-100 rounded">
-                    <div>
-                      <p className="font-medium">{order.foodName}</p>
-                      <p className="text-sm text-base-content/60">by {order.buyer?.name}</p>
-                    </div>
-                    <span className="text-sm text-success">৳{order.totalPrice}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+        {/* Tab Content */}
+        <div className="space-y-8">
+          {activeTab === 'overview' && (
+            <>
+              <StatsOverview stats={stats} />
+              <RecentActivity recentActivity={stats.recentActivity} />
+            </>
+          )}
+          
+          {activeTab === 'users' && (
+            <UserManagement />
+          )}
+          
+          {activeTab === 'foods' && (
+            <FoodManagement />
+          )}
+          
+          {activeTab === 'orders' && (
+            <OrderManagement />
+          )}
         </div>
       </div>
     </div>
