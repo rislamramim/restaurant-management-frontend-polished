@@ -130,7 +130,7 @@
 
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FaUser, FaPlus, FaList, FaShoppingCart, FaSignOutAlt, FaSun, FaMoon } from 'react-icons/fa';
+import { FaUser, FaPlus, FaList, FaChartLine, FaShoppingCart, FaSignOutAlt, FaSun, FaMoon } from 'react-icons/fa';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 
@@ -234,6 +234,15 @@ const Navbar = () => {
                   {user.role || 'user'}
                 </span>
               </li>
+              {/* Admin Dashboard Link - Debug version */}
+              {user && user.role === 'admin' && (
+                <li>
+                  <Link to="/admin/dashboard" className="flex items-center gap-2">
+                    <FaChartLine className="text-error" />
+                    Admin Dashboard
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link to="/update-profile" className="flex items-center gap-2">
                   <FaUser className="text-primary" />

@@ -244,6 +244,22 @@ export const AuthProvider = ({ children }) => {
 
   // Monitor Firebase auth state
   useEffect(() => {
+    // Check localStorage for existing user data
+    const savedUser = localStorage.getItem('user');
+    const savedToken = localStorage.getItem('serverToken');
+
+    if (savedUser && savedToken) {
+      try {
+        const parsedUser = JSON.parse(savedUser);
+        console.log('Loading user from localStorage:', parsedUser);
+        setUser(parsedUser);
+      } catch (error) {
+        console.error('Failed to parse saved user:', error);
+        localStorage.removeItem('user');
+        localStorage.removeItem('serverToken');
+      }
+    }
+
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser) {
         // Sync Firebase user with server
@@ -251,6 +267,7 @@ export const AuthProvider = ({ children }) => {
       } else {
         setUser(null);
         localStorage.removeItem('serverToken');
+        localStorage.removeItem('user');
       }
       setLoading(false);
     });

@@ -37,7 +37,7 @@ const UpdateProfile = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!formData.name.trim()) {
       toast.error('Name is required');
       return;
@@ -46,7 +46,7 @@ const UpdateProfile = () => {
     try {
       setLoading(true);
       const token = localStorage.getItem('serverToken');
-      
+
       const response = await axios.put(
         'http://localhost:5000/auth/update-profile',
         formData,
@@ -60,6 +60,11 @@ const UpdateProfile = () => {
 
       if (response.data.success) {
         await updateUserProfile(formData);
+        // Update form data with new values
+        setFormData(prev => ({
+          ...prev,
+          ...formData
+        }));
         toast.success('Profile updated successfully!');
       } else {
         toast.error(response.data.message || 'Failed to update profile');
